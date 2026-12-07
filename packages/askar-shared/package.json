@@ -14,10 +14,10 @@
     "./package.json": "./package.json"
   },
   "source": "src/index",
-  "homepage": "https://github.com/openwallet-foundation/askar-wrapper-javascript",
-  "author": "Openwallet Foundation (https://github.com/openwallet-foundation)",
+  "homepage": "https://github.com/digital-credential-frameworks/askar-wrapper-javascript",
+  "author": "Digital Credential Frameworks (https://github.com/digital-credential-frameworks)",
   "repository": {
-    "url": "https://github.com/openwallet-foundation/askar-wrapper-javascript",
+    "url": "https://github.com/digital-credential-frameworks/askar-wrapper-javascript",
     "type": "git",
     "directory": "packages/askar-shared"
   },

@@ -1,6 +1,6 @@
 ## What this is
 
-JavaScript wrappers for [Askar](https://github.com/openwallet-foundation/askar): `@openwallet-foundation/askar-shared` (the API), `@openwallet-foundation/askar-nodejs` (bindings over FFI with koffi) and `@openwallet-foundation/askar-react-native` (bindings over JSI, in C++). Both binding packages download the prebuilt native library on install.
+JavaScript wrappers for [Askar](https://github.com/digital-credential-frameworks/askar): `@openwallet-foundation/askar-shared` (the API), `@openwallet-foundation/askar-nodejs` (bindings over FFI with koffi) and `@openwallet-foundation/askar-react-native` (bindings over JSI, in C++). Both binding packages download the prebuilt native library on install.
 
 ## Layout
 
