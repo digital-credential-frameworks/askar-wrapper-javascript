@@ -19,4 +19,4 @@ Contributions are made pursuant to the Developer's Certificate of Origin, availa
   - Non-breaking change PRs are merged earlier into **main**
   - Breaking change PRs will go to a branch named **<release-version>-pre (ie. 0.3.0-pre)** and merged later in the release cycle.
   - Consider separating your PR into a (usually larger) non-breaking PR and a (usually smaller) breaking change PR.
-- Relevant changes for the changelog must be documented using changesets. See [Changesets](.changeset/README.md) for more info. To add a changelog, run `pnpm changeset` and commit the files afterwards.
+- Relevant changes for the changelog must be documented using changesets. See [Changesets](https://github.com/changesets/changesets) for more info. To add a changelog, run `pnpm changeset` and commit the files afterwards.
