@@ -7,7 +7,7 @@ repository:
   description: Askar Wrapper JavaScript is a wrapper for the Rust library
     Askar, a secure-storage and key management service. The wrapper enables
     using Askar in Node- and React Native-based applications.
-  homepage: https://github.com/openwallet-foundation/askar-wrapper-javascript
+  homepage: https://github.com/digital-credential-frameworks/askar-wrapper-javascript
   default_branch: main
   has_downloads: true
   has_issues: true

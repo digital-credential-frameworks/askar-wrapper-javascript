@@ -2,7 +2,7 @@
 
 Wrapper for Node.Js around Askar
 
-See the [project README](https://github.com/openwallet-foundation/askar-wrapper-javascript) for version compatability between Askar and this JavaScript Wrapper.
+See the [project README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript) for version compatability between Askar and this JavaScript Wrapper.
 
 ## Requirements
 
@@ -25,4 +25,4 @@ const seed = Uint8Array.from(Buffer.from("testseed000000000000000000000001"));
 const key = Key.fromSeed({ algorithm: KeyAlgs.Bls12381G1, seed });
 ```
 
-> **Note**: If you want to use this library in a cross-platform environment you need to import methods from the `@openwallet-foundation/askar-shared` package instead. This is a platform independent package that allows to register the native bindings. The `@openwallet-foundation/askar-nodejs` package uses this package under the hood. See the [Askar Shared README](https://github.com/openwallet-foundation/askar-wrapper-javascript/tree/main/packages/askar-shared/README.md) for documentation on how to use this package.
+> **Note**: If you want to use this library in a cross-platform environment you need to import methods from the `@openwallet-foundation/askar-shared` package instead. This is a platform independent package that allows to register the native bindings. The `@openwallet-foundation/askar-nodejs` package uses this package under the hood. See the [Askar Shared README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript/tree/main/packages/askar-shared/README.md) for documentation on how to use this package.
