@@ -103,6 +103,28 @@ describe('Store and Session', () => {
     await removeDirectory(storagePath)
   })
 
+  test('Set database password', async () => {
+    if (store.uri.startsWith('postgres')) {
+      // Holds the pooled connection, so the next session has to open a new one
+      const held = await store.openSession()
+
+      await store.setDatabasePassword('wrong-password')
+      await expect(store.openSession()).rejects.toThrow('password authentication failed')
+      expect(await held.count(firstEntry)).toBe(0)
+
+      await store.setDatabasePassword(decodeURIComponent(new URL(store.uri).password))
+      const session = await store.openSession()
+      expect(await session.count(firstEntry)).toBe(0)
+
+      await session.close()
+      await held.close()
+    } else {
+      await expect(store.setDatabasePassword('password')).rejects.toThrow(
+        new AskarError({ code: 8, message: 'Setting the database password is not supported by this backend' })
+      )
+    }
+  })
+
   test('Insert', async () => {
     const session = await store.openSession()
 

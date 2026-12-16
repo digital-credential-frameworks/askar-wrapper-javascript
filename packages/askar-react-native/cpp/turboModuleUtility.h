@@ -7,9 +7,6 @@
 // TODO(rename): when lib has changed
 #include "include/libaries_askar.h"
 
-// Frees the strings that Askar returns. Askar exports it, but libaries_askar.h doesn't declare it
-extern "C" void askar_string_free(char *s);
-
 using namespace facebook;
 
 namespace askarTurboModuleUtility {
