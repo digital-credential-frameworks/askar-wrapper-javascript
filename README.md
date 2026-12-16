@@ -7,10 +7,10 @@ Wrapper for Node.js and React Native around [Askar](https://github.com/digital-c
 You can import all types and classes from the `@askar-ts/nodejs` or `@askar-ts/react-native` library:
 
 ```typescript
-import { Key, KeyAlgs } from "@askar-ts/nodejs";
+import { Key, KeyAlgorithm } from "@askar-ts/nodejs";
 
 const seed = Uint8Array.from(Buffer.from("testseed000000000000000000000001"));
-const key = Key.fromSeed({ algorithm: KeyAlgs.Bls12381G1, seed });
+const key = Key.fromSeed({ algorithm: KeyAlgorithm.Bls12381G1, seed });
 ```
 
 > **Note**: If you want to use this library in a cross-platform environment you need to import methods from the `@askar-ts/core` package instead. This is a platform independent package that allows to register the native bindings. The `@askar-ts/nodejs` and `@askar-ts/react-native` packages use this package under the hood. See the [Askar Core README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript/tree/main/packages/askar-core/README.md) for documentation on how to use this package.
