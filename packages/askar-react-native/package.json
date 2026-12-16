@@ -70,7 +70,7 @@
     "react-native": ">= 0.77"
   },
   "binary": {
-    "version": "v0.6.0-dev.2",
+    "version": "v0.6.1-dev.1",
     "host": "https://github.com/digital-credential-frameworks/askar/releases/download",
     "packageName": "library-ios-android.tar.gz"
   }
