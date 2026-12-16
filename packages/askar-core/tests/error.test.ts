@@ -6,7 +6,7 @@ import {
   NativeAskar,
   Store,
   StoreKeyMethod,
-} from '@openwallet-foundation/askar-shared'
+} from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 import { createStoreUri, getRawKey, setupWallet } from './utils'
 

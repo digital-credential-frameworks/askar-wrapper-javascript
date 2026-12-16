@@ -1,4 +1,4 @@
-import { ArcHandle, Jwk, Key, ScanHandle, SessionHandle, StoreHandle } from '@openwallet-foundation/askar-shared'
+import { ArcHandle, Jwk, Key, ScanHandle, SessionHandle, StoreHandle } from '@askar-ts/core'
 
 export type ReturnObject<T = unknown> = {
   errorCode: number

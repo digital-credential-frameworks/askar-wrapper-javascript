@@ -1,4 +1,4 @@
-import { EncryptedBuffer } from '@openwallet-foundation/askar-shared'
+import { EncryptedBuffer } from '@askar-ts/core'
 import * as koffi from 'koffi'
 import { FFI_UINT8, FFI_USIZE } from './primitives'
 import type { ByteBufferType, EncryptedBufferType, FfiHandleListType } from './structures'

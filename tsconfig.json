@@ -2,7 +2,7 @@
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
     "paths": {
-      "@openwallet-foundation/*": ["./packages/*/src"]
+      "@askar-ts/*": ["./packages/askar-*/src"]
     }
   }
 }

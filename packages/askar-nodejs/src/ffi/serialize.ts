@@ -1,4 +1,4 @@
-import { ArcHandle, Jwk, Key, ScanHandle, SessionHandle, StoreHandle } from '@openwallet-foundation/askar-shared'
+import { ArcHandle, Jwk, Key, ScanHandle, SessionHandle, StoreHandle } from '@askar-ts/core'
 import { uint8ArrayToByteBufferStruct } from './conversion'
 import type { ByteBufferType, SecretBufferType } from './structures'
 

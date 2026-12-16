@@ -1,4 +1,4 @@
-# @openwallet-foundation/askar-shared
+# @askar-ts/core
 
 ## 0.7.1
 

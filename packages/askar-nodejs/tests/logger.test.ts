@@ -1,4 +1,4 @@
-import { Key, KeyAlgorithm, LogLevel, NativeAskar } from '@openwallet-foundation/askar-shared'
+import { Key, KeyAlgorithm, LogLevel, NativeAskar } from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 
 // Askar sets a custom logger once per process. Vitest runs each test file in its own process

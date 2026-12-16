@@ -46,9 +46,7 @@ const getLibrary = () => {
   // Look for the file in the native directory of the package.
   // node-pre-gyp will download the binaries to this directory after installing the package
   // The package root, from both the bundle in build and the sources (Vitest)
-  const packageRoot = path.dirname(
-    createRequire(import.meta.url).resolve('@openwallet-foundation/askar-nodejs/package.json')
-  )
+  const packageRoot = path.dirname(createRequire(import.meta.url).resolve('@askar-ts/nodejs/package.json'))
   platformPaths.unshift(path.join(packageRoot, 'native'))
 
   // Check if the path from the environment variable is supplied and add it

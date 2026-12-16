@@ -1,5 +1,5 @@
 {
-  "name": "@openwallet-foundation/askar-react-native",
+  "name": "@askar-ts/react-native",
   "version": "0.7.1",
   "license": "Apache-2.0",
   "description": "React Native wrapper for Askar",
@@ -57,7 +57,7 @@
     "install": "node scripts/install.js"
   },
   "dependencies": {
-    "@openwallet-foundation/askar-shared": "workspace:*"
+    "@askar-ts/core": "workspace:*"
   },
   "devDependencies": {
     "react": "catalog:",

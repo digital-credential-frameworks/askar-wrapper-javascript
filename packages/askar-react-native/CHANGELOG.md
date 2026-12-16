@@ -1,4 +1,4 @@
-# @openwallet-foundation/askar-react-native
+# @askar-ts/react-native
 
 ## 0.7.1
 

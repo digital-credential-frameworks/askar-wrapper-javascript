@@ -13,7 +13,7 @@ export class NativeAskar {
     if (!NativeAskar.#nativeAskar)
       throw AskarError.customError({
         message:
-          "Native askar has not been registered yet. Make sure to import '@openwallet-foundation/askar-nodejs' or '@openwallet-foundation/askar-react-native', or call 'NativeAskar.register' with a custom implementation.",
+          "Native askar has not been registered yet. Make sure to import '@askar-ts/nodejs' or '@askar-ts/react-native', or call 'NativeAskar.register' with a custom implementation.",
       })
 
     return NativeAskar.#nativeAskar

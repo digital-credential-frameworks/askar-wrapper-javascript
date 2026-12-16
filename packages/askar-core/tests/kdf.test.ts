@@ -1,4 +1,4 @@
-import { Argon2, Argon2Algorithm, Argon2Parameters, Argon2Version } from '@openwallet-foundation/askar-shared'
+import { Argon2, Argon2Algorithm, Argon2Parameters, Argon2Version } from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 import { hex, utf8 } from './utils'
 

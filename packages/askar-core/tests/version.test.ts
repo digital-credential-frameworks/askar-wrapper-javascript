@@ -1,4 +1,4 @@
-import { NativeAskar } from '@openwallet-foundation/askar-shared'
+import { NativeAskar } from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 
 describe('version', () => {

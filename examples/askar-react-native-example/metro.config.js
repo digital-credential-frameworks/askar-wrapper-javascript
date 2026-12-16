@@ -10,8 +10,8 @@ const config = getDefaultConfig(projectRoot)
 // Bundle the packages from source, so the app doesn't need them built. `expo start` maps them with the tsconfig paths,
 // but React Native Harness runs Metro without Expo's CLI.
 const packageSources = {
-  '@openwallet-foundation/askar-react-native': path.resolve(workspaceRoot, 'packages/askar-react-native/src/index.ts'),
-  '@openwallet-foundation/askar-shared': path.resolve(workspaceRoot, 'packages/askar-shared/src/index.ts'),
+  '@askar-ts/react-native': path.resolve(workspaceRoot, 'packages/askar-react-native/src/index.ts'),
+  '@askar-ts/core': path.resolve(workspaceRoot, 'packages/askar-core/src/index.ts'),
 }
 
 // The tests migrate an Indy SDK wallet, a SQLite file that the app loads as an asset (tests/utils/files.native.ts)
@@ -21,7 +21,7 @@ const resolveRequest = config.resolver.resolveRequest
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (packageSources[moduleName]) return { type: 'sourceFile', filePath: packageSources[moduleName] }
 
-  // The tests in packages/askar-shared/tests also run on Node.js with Vitest. In the app, React Native Harness
+  // The tests in packages/askar-core/tests also run on Node.js with Vitest. In the app, React Native Harness
   // provides the same describe / test / expect (its expect is Vitest's)
   if (moduleName === 'vitest') return context.resolveRequest(context, 'react-native-harness', platform)
 
@@ -37,7 +37,7 @@ if (process.env.RN_HARNESS) {
 
   config.server.unstable_serverRoot = projectRoot
   // Like `expo start`, request assets by path in a query parameter, so Metro also serves the ones outside the example,
-  // such as the test fixtures in packages/askar-shared/tests
+  // such as the test fixtures in packages/askar-core/tests
   config.transformer.publicPath = '/assets/?unstable_path=.'
   config.server.rewriteRequestUrl = (url) => {
     const rewritten = new URL(rewriteRequestUrl(url), 'http://localhost')

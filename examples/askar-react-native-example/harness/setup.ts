@@ -1,1 +1,1 @@
-import '@openwallet-foundation/askar-react-native'
+import '@askar-ts/react-native'

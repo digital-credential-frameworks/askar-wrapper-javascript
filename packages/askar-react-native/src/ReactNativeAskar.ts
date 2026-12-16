@@ -78,7 +78,7 @@ import type {
   StoreRemoveProfileOptions,
   StoreRenameProfileOptions,
   StoreSetDefaultProfileOptions,
-} from '@openwallet-foundation/askar-shared'
+} from '@askar-ts/core'
 import {
   AeadParams,
   AskarError,
@@ -90,7 +90,7 @@ import {
   ScanHandle,
   SessionHandle,
   StoreHandle,
-} from '@openwallet-foundation/askar-shared'
+} from '@askar-ts/core'
 import type { NativeBindings } from './NativeBindings'
 import type { Callback, CallbackWithResponse, ReturnObject } from './serialize'
 import { serializeArguments } from './serialize'

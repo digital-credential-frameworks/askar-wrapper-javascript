@@ -1,5 +1,5 @@
 {
-  "name": "@openwallet-foundation/askar-wrapper-javascript",
+  "name": "@askar-ts/askar-wrapper-javascript",
   "private": true,
   "license": "Apache-2.0",
   "repository": {

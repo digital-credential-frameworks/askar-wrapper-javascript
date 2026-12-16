@@ -1,4 +1,4 @@
-import { type Askar, NativeAskar } from '@openwallet-foundation/askar-shared'
+import { type Askar, NativeAskar } from '@askar-ts/core'
 
 type Kind = 'key' | 'entry list' | 'key entry list' | 'session' | 'scan' | 'store'
 

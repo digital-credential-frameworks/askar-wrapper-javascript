@@ -55,7 +55,7 @@ jobs:
 
       - name: Get current package version
         id: get_version
-        run: echo "CURRENT_PACKAGE_VERSION=$(node -p "require('./packages/askar-shared/package.json').version")" >> $GITHUB_ENV
+        run: echo "CURRENT_PACKAGE_VERSION=$(node -p "require('./packages/askar-core/package.json').version")" >> $GITHUB_ENV
 
       - name: Create Github Release
         if: steps.changesets.outputs.published == 'true'
@@ -94,7 +94,7 @@ jobs:
           # this ensures there's always a patch release created
           cat << 'EOF' > .changeset/snapshot-template-changeset.md
           ---
-          '@openwallet-foundation/askar-shared': patch
+          '@askar-ts/core': patch
           ---
 
           snapshot release
@@ -105,6 +105,6 @@ jobs:
           pnpm build
           pnpm changeset publish --tag alpha
 
-          CURRENT_PACKAGE_VERSION=$(node -p "require('./packages/askar-shared/package.json').version")
+          CURRENT_PACKAGE_VERSION=$(node -p "require('./packages/askar-core/package.json').version")
           git tag v$CURRENT_PACKAGE_VERSION
           git push origin v$CURRENT_PACKAGE_VERSION --no-verify

@@ -1,4 +1,4 @@
-import { CryptoBox, Key, KeyAlgorithm } from '@openwallet-foundation/askar-shared'
+import { CryptoBox, Key, KeyAlgorithm } from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 import { utf8 } from './utils'
 
