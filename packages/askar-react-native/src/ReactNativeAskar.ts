@@ -77,6 +77,7 @@ import type {
   StoreRemoveOptions,
   StoreRemoveProfileOptions,
   StoreRenameProfileOptions,
+  StoreSetDatabasePasswordOptions,
   StoreSetDefaultProfileOptions,
 } from '@openwallet-foundation/askar-shared'
 import {
@@ -788,6 +789,11 @@ export class ReactNativeAskar implements Askar {
   public async storeCopyProfile(options: StoreCopyProfileOptions): Promise<void> {
     const serializedOptions = serializeArguments(options)
     return this.promisify((cb) => this.handleError(this.askar.storeCopyProfile({ cb, ...serializedOptions })))
+  }
+
+  public async storeSetDatabasePassword(options: StoreSetDatabasePasswordOptions): Promise<void> {
+    const serializedOptions = serializeArguments(options)
+    return this.promisify((cb) => this.handleError(this.askar.storeSetDatabasePassword({ cb, ...serializedOptions })))
   }
 
   public async storeSetDefaultProfile(options: StoreSetDefaultProfileOptions): Promise<void> {

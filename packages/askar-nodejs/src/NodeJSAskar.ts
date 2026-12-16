@@ -81,6 +81,7 @@ import type {
   StoreRemoveOptions,
   StoreRemoveProfileOptions,
   StoreRenameProfileOptions,
+  StoreSetDatabasePasswordOptions,
   StoreSetDefaultProfileOptions,
 } from '@openwallet-foundation/askar-shared'
 import {
@@ -1248,6 +1249,15 @@ export class NodeJSAskar implements Askar {
     )
 
     return handleInvalidNullResponse(response)
+  }
+
+  public async storeSetDatabasePassword(options: StoreSetDatabasePasswordOptions): Promise<void> {
+    const { storeHandle, password } = serializeArguments(options)
+
+    await this.promisify(
+      (cb, cbId) => this.nativeAskar.askar_store_set_database_password(storeHandle, password, cb, cbId),
+      FFI_CALLBACK_NO_RESULT
+    )
   }
 
   public async storeSetDefaultProfile(options: StoreSetDefaultProfileOptions): Promise<void> {

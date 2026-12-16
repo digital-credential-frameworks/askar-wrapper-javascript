@@ -270,6 +270,16 @@ jsi::Value storeRemoveProfile(jsi::Runtime &rt, jsi::Object options) {
   });
 }
 
+jsi::Value storeSetDatabasePassword(jsi::Runtime &rt, jsi::Object options) {
+  auto storeHandle = jsiToValue<int64_t>(rt, options, "storeHandle");
+  auto password = jsiToValue<std::string>(rt, options, "password");
+
+  return callAsync(rt, options, [&](CallbackId id) {
+    return askar_store_set_database_password(storeHandle, password.c_str(),
+                                             callback, id);
+  });
+}
+
 jsi::Value storeSetDefaultProfile(jsi::Runtime &rt, jsi::Object options) {
   auto storeHandle = jsiToValue<int64_t>(rt, options, "storeHandle");
   auto profile = jsiToValue<std::string>(rt, options, "profile");
