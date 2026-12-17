@@ -1,5 +1,28 @@
 # @askar-ts/react-native
 
+## 0.8.0
+
+### Minor Changes
+
+- 75516f1: chore: the packages are now published under the `@askar-ts` scope. Replace `@openwallet-foundation/askar-shared` with `@askar-ts/core`, `@openwallet-foundation/askar-nodejs` with `@askar-ts/nodejs` and `@openwallet-foundation/askar-react-native` with `@askar-ts/react-native`.
+- 67bea3a: feat: update to Askar 0.6.1-dev.1. This adds ML-DSA support, updates sqlx to 0.9, rejects small-order public keys in crypto box, and supports cancelling pending store requests.
+
+### Patch Changes
+
+- 67bea3a: feat: support ML-DSA-44, ML-DSA-65, and ML-DSA-87 keys and signatures. `Jwk.crv` and `Jwk.x` are now optional.
+- fb9791a: chore: move to the digital-credential-frameworks GitHub organization. The Askar binaries are now downloaded from github.com/digital-credential-frameworks/askar.
+- a5c1818: feat: add `Store.setDatabasePassword` to change the password Askar uses for new database connections, e.g. to refresh an expiring IAM token. Only PostgreSQL stores support it. Connections that are already open keep working.
+  
+  ```ts
+  await store.setDatabasePassword(newToken)
+  ```
+- Updated dependencies [75516f1]
+- Updated dependencies [67bea3a]
+- Updated dependencies [fb9791a]
+- Updated dependencies [a5c1818]
+- Updated dependencies [67bea3a]
+  - @askar-ts/core@0.8.0
+
 ## 0.7.1
 
 ### Patch Changes
