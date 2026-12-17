@@ -2,9 +2,9 @@
 // and with import(). Run it after `pnpm build`
 const assert = require('node:assert')
 
-const required = require('@openwallet-foundation/askar-nodejs')
+const required = require('@askar-ts/nodejs')
 
-import('@openwallet-foundation/askar-nodejs').then((imported) => {
+import('@askar-ts/nodejs').then((imported) => {
   // require() and import() load the same copy of the package
   assert.strictEqual(required.NativeAskar, imported.NativeAskar)
 

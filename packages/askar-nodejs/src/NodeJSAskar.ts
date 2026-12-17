@@ -83,7 +83,7 @@ import type {
   StoreRenameProfileOptions,
   StoreSetDatabasePasswordOptions,
   StoreSetDefaultProfileOptions,
-} from '@openwallet-foundation/askar-shared'
+} from '@askar-ts/core'
 import {
   AeadParams,
   AskarError,
@@ -94,7 +94,7 @@ import {
   ScanHandle,
   SessionHandle,
   StoreHandle,
-} from '@openwallet-foundation/askar-shared'
+} from '@askar-ts/core'
 import * as koffi from 'koffi'
 import {
   allocateAeadParams,

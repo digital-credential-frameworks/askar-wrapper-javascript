@@ -1,8 +1,8 @@
 {
-  "name": "@openwallet-foundation/askar-shared",
+  "name": "@askar-ts/core",
   "version": "0.7.1",
   "license": "Apache-2.0",
-  "description": "Shared library for using Askar with NodeJS and React Native",
+  "description": "Core library for using Askar with NodeJS and React Native",
   "main": "./build/index.mjs",
   "types": "./build/index.d.mts",
   "exports": {
@@ -19,7 +19,7 @@
   "repository": {
     "url": "https://github.com/digital-credential-frameworks/askar-wrapper-javascript",
     "type": "git",
-    "directory": "packages/askar-shared"
+    "directory": "packages/askar-core"
   },
   "publishConfig": {
     "access": "public"

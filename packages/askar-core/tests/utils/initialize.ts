@@ -1,4 +1,4 @@
-import { KdfMethod, Store, StoreKeyMethod } from '@openwallet-foundation/askar-shared'
+import { KdfMethod, Store, StoreKeyMethod } from '@askar-ts/core'
 import { utf8 } from './encoding'
 import { createTemporaryDirectory, removeDirectory } from './files'
 

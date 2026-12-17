@@ -11,18 +11,18 @@ This library requires and has been tested with Node.js version `18.x`, `20.x` an
 ## Installation
 
 ```sh
-yarn add @openwallet-foundation/askar-nodejs
+yarn add @askar-ts/nodejs
 ```
 
 ## Setup
 
-You can import all types and classes from the `@openwallet-foundation/askar-nodejs` library:
+You can import all types and classes from the `@askar-ts/nodejs` library:
 
 ```typescript
-import { Key, KeyAlgs } from "@openwallet-foundation/askar-nodejs";
+import { Key, KeyAlgorithm } from "@askar-ts/nodejs";
 
 const seed = Uint8Array.from(Buffer.from("testseed000000000000000000000001"));
-const key = Key.fromSeed({ algorithm: KeyAlgs.Bls12381G1, seed });
+const key = Key.fromSeed({ algorithm: KeyAlgorithm.Bls12381G1, seed });
 ```
 
-> **Note**: If you want to use this library in a cross-platform environment you need to import methods from the `@openwallet-foundation/askar-shared` package instead. This is a platform independent package that allows to register the native bindings. The `@openwallet-foundation/askar-nodejs` package uses this package under the hood. See the [Askar Shared README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript/tree/main/packages/askar-shared/README.md) for documentation on how to use this package.
+> **Note**: If you want to use this library in a cross-platform environment you need to import methods from the `@askar-ts/core` package instead. This is a platform independent package that allows to register the native bindings. The `@askar-ts/nodejs` package uses this package under the hood. See the [Askar Core README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript/tree/main/packages/askar-core/README.md) for documentation on how to use this package.

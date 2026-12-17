@@ -1,4 +1,4 @@
-import { Jwk, Key, KeyAlgorithm, NativeAskar, SignatureAlgorithm } from '@openwallet-foundation/askar-shared'
+import { Jwk, Key, KeyAlgorithm, NativeAskar, SignatureAlgorithm } from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 import { utf8 } from './utils'
 

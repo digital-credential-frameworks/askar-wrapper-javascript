@@ -1,4 +1,4 @@
-# @openwallet-foundation/askar-nodejs
+# @askar-ts/nodejs
 
 ## 0.7.1
 

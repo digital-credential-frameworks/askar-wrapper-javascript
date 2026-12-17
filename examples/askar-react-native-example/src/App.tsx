@@ -1,4 +1,4 @@
-import { askar } from '@openwallet-foundation/askar-react-native'
+import { askar } from '@askar-ts/react-native'
 import { StyleSheet, Text, View } from 'react-native'
 
 const styles = StyleSheet.create({

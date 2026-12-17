@@ -1,5 +1,5 @@
 {
-  "name": "@openwallet-foundation/askar-nodejs",
+  "name": "@askar-ts/nodejs",
   "version": "0.7.1",
   "license": "Apache-2.0",
   "description": "Nodejs wrapper for Askar",
@@ -33,7 +33,7 @@
     "install": "node scripts/install.js"
   },
   "dependencies": {
-    "@openwallet-foundation/askar-shared": "workspace:*",
+    "@askar-ts/core": "workspace:*",
     "koffi": "catalog:"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import { Migration } from '@openwallet-foundation/askar-shared'
+import { Migration } from '@askar-ts/core'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { copyIndyWallet, createTemporaryDirectory, removeDirectory } from './utils'
 

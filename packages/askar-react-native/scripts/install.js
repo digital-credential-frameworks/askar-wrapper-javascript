@@ -1,4 +1,4 @@
-const { downloadBinaryIfNeeded } = require('@openwallet-foundation/askar-shared/installBinary')
+const { downloadBinaryIfNeeded } = require('@askar-ts/core/installBinary')
 const { binary } = require('../package.json')
 const path = require('path')
 

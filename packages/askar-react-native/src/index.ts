@@ -1,11 +1,11 @@
-import { NativeAskar } from '@openwallet-foundation/askar-shared'
+import { NativeAskar } from '@askar-ts/core'
 
 import type { NativeBindings } from './NativeBindings'
 import { ReactNativeAskar } from './ReactNativeAskar'
 import AskarModule from './specs/NativeAskar'
 
-// Reexport everything from shared
-export * from '@openwallet-foundation/askar-shared'
+// Reexport everything from core
+export * from '@askar-ts/core'
 
 // Only calls install() on the old architecture: on the New Architecture, getting the module already installed the
 // bindings

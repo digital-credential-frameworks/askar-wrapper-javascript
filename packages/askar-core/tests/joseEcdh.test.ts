@@ -1,4 +1,4 @@
-import { Ecdh1PU, EcdhEs, Jwk, Key, KeyAlgorithm } from '@openwallet-foundation/askar-shared'
+import { Ecdh1PU, EcdhEs, Jwk, Key, KeyAlgorithm } from '@askar-ts/core'
 import { describe, expect, test } from 'vitest'
 import { base64url, fromBase64url, fromHex, utf8 } from './utils'
 

@@ -1,5 +1,5 @@
 // Register askar
-import { askarNodeJS } from '@openwallet-foundation/askar-nodejs'
+import { askarNodeJS } from '@askar-ts/nodejs'
 import { afterEach, expect } from 'vitest'
 
 // The buffers that Askar returned and that are not freed yet, with the function that returned them. Malloc in the leak

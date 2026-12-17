@@ -1,9 +1,9 @@
 import { setFlagsFromString } from 'node:v8'
 import { runInNewContext } from 'node:vm'
-import { Key, KeyAlgorithm, SignatureAlgorithm, type Store } from '@openwallet-foundation/askar-shared'
+import { Key, KeyAlgorithm, SignatureAlgorithm, type Store } from '@askar-ts/core'
 import * as koffi from 'koffi'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { setupWallet } from '../../askar-shared/tests/utils'
+import { setupWallet } from '../../askar-core/tests/utils'
 import { askarNodeJS } from '../src/index.js'
 
 setFlagsFromString('--expose-gc')

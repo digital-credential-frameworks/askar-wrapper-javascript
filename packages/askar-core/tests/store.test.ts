@@ -7,7 +7,7 @@ import {
   NativeAskar,
   Store,
   StoreKeyMethod,
-} from '@openwallet-foundation/askar-shared'
+} from '@askar-ts/core'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import {
   createStoreUri,
