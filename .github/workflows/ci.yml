@@ -72,6 +72,44 @@ jobs:
       - name: Load the built Node.js package
         run: node packages/askar-nodejs/tests/built-package.cjs
 
+  # Runs the Node.js tests against a PostgreSQL server. createStoreUri gives each store its own database there
+  tests-postgres:
+    runs-on: ubuntu-24.04
+    name: Tests (PostgreSQL)
+    if: github.event_name != 'pull_request_review' ||  github.event.pull_request.head.ref == 'changeset-release/main'
+
+    services:
+      postgres:
+        image: postgres:18.6-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+      - name: Setup NodeJS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        run: pnpm test
+        env:
+          URI: postgres://postgres:postgres@localhost:5432/askar
+
   # Runs the tests in packages/askar-core/tests inside the example app with React Native Harness, on an emulator and a
   # simulator. The example app is built with each Expo SDK in the matrix, and with it a React Native version: 53 (React
   # Native 0.79, the oldest SDK with React Native >= 0.77), 55 (0.83) and 58 (0.88, the version in the lockfile).

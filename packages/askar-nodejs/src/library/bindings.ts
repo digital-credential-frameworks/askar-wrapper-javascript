@@ -481,9 +481,9 @@ export const nativeBindings: Record<string, [TypeSpec, Array<TypeSpec>]> = {
     FFI_ERROR_CODE,
     [FFI_STORE_HANDLE, FFI_STRING, FFI_STRING, koffi.pointer(FFI_CALLBACK_INT8), FFI_CALLBACK_ID],
   ],
-  askar_store_set_database_password: [
+  askar_store_set_database_credentials: [
     FFI_ERROR_CODE,
-    [FFI_STORE_HANDLE, FFI_STRING, koffi.pointer(FFI_CALLBACK_NO_RESULT), FFI_CALLBACK_ID],
+    [FFI_STORE_HANDLE, FFI_STRING, FFI_STRING, koffi.pointer(FFI_CALLBACK_NO_RESULT), FFI_CALLBACK_ID],
   ],
   askar_store_set_default_profile: [
     FFI_ERROR_CODE,

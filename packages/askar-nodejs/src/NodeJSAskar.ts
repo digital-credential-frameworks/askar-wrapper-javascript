@@ -81,7 +81,7 @@ import type {
   StoreRemoveOptions,
   StoreRemoveProfileOptions,
   StoreRenameProfileOptions,
-  StoreSetDatabasePasswordOptions,
+  StoreSetDatabaseCredentialsOptions,
   StoreSetDefaultProfileOptions,
 } from '@askar-ts/core'
 import {
@@ -1251,11 +1251,11 @@ export class NodeJSAskar implements Askar {
     return handleInvalidNullResponse(response)
   }
 
-  public async storeSetDatabasePassword(options: StoreSetDatabasePasswordOptions): Promise<void> {
-    const { storeHandle, password } = serializeArguments(options)
+  public async storeSetDatabaseCredentials(options: StoreSetDatabaseCredentialsOptions): Promise<void> {
+    const { storeHandle, username, password } = serializeArguments(options)
 
     await this.promisify(
-      (cb, cbId) => this.nativeAskar.askar_store_set_database_password(storeHandle, password, cb, cbId),
+      (cb, cbId) => this.nativeAskar.askar_store_set_database_credentials(storeHandle, username, password, cb, cbId),
       FFI_CALLBACK_NO_RESULT
     )
   }

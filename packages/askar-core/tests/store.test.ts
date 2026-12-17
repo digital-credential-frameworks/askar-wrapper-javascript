@@ -1,6 +1,7 @@
 import {
   type Askar,
   AskarError,
+  AskarErrorCode,
   KdfMethod,
   Key,
   KeyAlgorithm,
@@ -103,26 +104,41 @@ describe('Store and Session', () => {
     await removeDirectory(storagePath)
   })
 
-  test('Set database password', async () => {
+  test('Set database credentials', async () => {
     if (store.uri.startsWith('postgres')) {
+      const uri = new URL(store.uri)
       // Holds the pooled connection, so the next session has to open a new one
       const held = await store.openSession()
 
-      await store.setDatabasePassword('wrong-password')
-      await expect(store.openSession()).rejects.toThrow('password authentication failed')
+      await store.setDatabaseCredentials({ username: 'unknown-user', password: 'wrong-password' })
+      await expect(store.openSession()).rejects.toMatchObject({ code: AskarErrorCode.Unauthorized })
       expect(await held.count(firstEntry)).toBe(0)
 
-      await store.setDatabasePassword(decodeURIComponent(new URL(store.uri).password))
+      await store.setDatabaseCredentials({
+        username: decodeURIComponent(uri.username),
+        password: decodeURIComponent(uri.password),
+      })
       const session = await store.openSession()
       expect(await session.count(firstEntry)).toBe(0)
 
       await session.close()
       await held.close()
     } else {
-      await expect(store.setDatabasePassword('password')).rejects.toThrow(
-        new AskarError({ code: 8, message: 'Setting the database password is not supported by this backend' })
+      await expect(store.setDatabaseCredentials({ username: 'user', password: 'password' })).rejects.toThrow(
+        new AskarError({ code: 8, message: 'Setting the database credentials is not supported by this backend' })
       )
     }
+  })
+
+  test('Open with a wrong database password', async () => {
+    // Only PostgreSQL stores have a database password
+    if (!store.uri.startsWith('postgres')) return
+
+    const uri = new URL(store.uri)
+    uri.password = 'wrong-password'
+    await expect(
+      Store.open({ uri: uri.toString(), keyMethod: new StoreKeyMethod(KdfMethod.Raw), passKey: getRawKey() })
+    ).rejects.toMatchObject({ code: AskarErrorCode.Unauthorized })
   })
 
   test('Insert', async () => {

@@ -80,13 +80,14 @@ export class Store {
   }
 
   /**
-   * Sets the password for new database connections, e.g. a refreshed IAM token. Only PostgreSQL stores support this.
+   * Sets the username and password for new database connections, e.g. after a rotation that alternates between two
+   * users. Only PostgreSQL stores support this.
    *
-   * This doesn't change `uri`. `close(true)` connects with the password in `uri`, so it fails if that one has expired:
+   * This doesn't change `uri`. `close(true)` connects with the credentials in `uri`, so it fails if those have expired:
    * use `close()` and then `Store.remove` with an updated URI instead.
    */
-  public async setDatabasePassword(password: string) {
-    return await NativeAskar.instance.storeSetDatabasePassword({ password, storeHandle: this.handle })
+  public async setDatabaseCredentials({ username, password }: { username: string; password: string }) {
+    return await NativeAskar.instance.storeSetDatabaseCredentials({ username, password, storeHandle: this.handle })
   }
 
   public static async provision({

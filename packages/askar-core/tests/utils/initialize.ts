@@ -7,15 +7,21 @@ export const getRawKey = () => Store.generateRawKey(utf8('0000000000000000000000
 let storeDirectory: Promise<string> | undefined
 
 /**
- * The URI of a new SQLite file in a temporary directory, or the store in the URI environment variable (Node.js only),
- * e.g. a Postgres database
+ * The URI of a new SQLite file in a temporary directory, or the store in the URI environment variable (Node.js only).
+ * For a Postgres URI, each call gets a new database on that server, which Askar creates on provision.
  */
 export const createStoreUri = async () => {
+  const name = `${Date.now()}-${Math.random().toString(36).slice(2)}`
   const uri = globalThis.process?.env?.URI
+  if (uri?.startsWith('postgres')) {
+    const url = new URL(uri)
+    url.pathname = `/${name}`
+    return url.toString()
+  }
   if (uri) return uri
 
   storeDirectory ??= createTemporaryDirectory()
-  return `sqlite://${await storeDirectory}/${Date.now()}-${Math.random().toString(36).slice(2)}.db`
+  return `sqlite://${await storeDirectory}/${name}.db`
 }
 
 /**
