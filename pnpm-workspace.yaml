@@ -8,18 +8,16 @@ nodeLinker: hoisted
 # The React Native package (devDependencies) and the example app use the same react / react-native, so Metro bundles a
 # single copy of each
 catalog:
-  '@biomejs/biome': 2.6.3
-  '@changesets/cli': ^3.0.3
-  '@types/node': ^22.20.5
-  koffi: ^3.3.6
+  '@biomejs/biome': 2.6.11
+  '@changesets/cli': ^3.2.0
+  '@types/node': ^22.20.8
+  koffi: ^3.5.0
   react: 19.3.0
-  react-native: 0.88.0
-  # 0.23.2 generates the type declarations with TypeScript's classic API, which TypeScript 7 doesn't have. Fixed in
-  # 0.23.3: https://github.com/rolldown/tsdown/issues/1106
-  tsdown: 0.23.1
-  tsx: ^4.23.15
+  react-native: 0.88.2
+  tsdown: ^0.23.10
+  tsx: ^4.23.16
   typescript: ~7.0.2
-  vitest: ^5.0.5
+  vitest: ^5.1.2
 
 # pnpm only runs the install scripts of packages listed here, and fails the install for packages with scripts that
 # aren't listed
@@ -32,11 +30,8 @@ allowBuilds:
   '@parcel/watcher': false
   unrs-resolver: false
 
-# Patches for React Native Harness 1.6.0, until a release fixes them. The example pins Harness to exactly 1.6.0:
+# Patches for React Native Harness 1.7.0, until a release fixes them. The example pins Harness to exactly 1.7.0:
 # harness/use-expo-sdk.mjs installs without the lockfile, and pnpm fails when a newer version leaves a patch unused
-# - bridge: Harness fails the run when the app's JS thread doesn't answer its heartbeat within 20 seconds, and the
-#   synchronous askar calls and the test bundle evaluation block it longer than that on CI's iOS simulators. Raises the
-#   timeout to 120 seconds. Remove once a release includes https://github.com/callstackincubator/react-native-harness/pull/226
 # - bundler-metro: the serializer reads the `default` export of Metro modules that only have one since Metro 0.83.3, so
 #   bundling fails with the Metro of Expo SDK 53 (0.82). Falls back to the module itself. Not fixed upstream yet
 # - runtime: afterEach hooks run from the outer suite inwards, unlike Jest and Vitest. The core tests check in an outer
@@ -47,7 +42,15 @@ allowBuilds:
 #   "Argument list too long". Passes the path of a file with the snapshot instead. Remove once a release fixes
 #   https://github.com/callstackincubator/react-native-harness/issues/299
 patchedDependencies:
-  '@react-native-harness/bridge@1.6.0': patches/@react-native-harness__bridge@1.6.0.patch
-  '@react-native-harness/bundler-metro@1.6.0': patches/@react-native-harness__bundler-metro@1.6.0.patch
-  '@react-native-harness/cli@1.6.0': patches/@react-native-harness__cli@1.6.0.patch
-  '@react-native-harness/runtime@1.6.0': patches/@react-native-harness__runtime@1.6.0.patch
+  '@react-native-harness/bundler-metro@1.7.0': patches/@react-native-harness__bundler-metro@1.7.0.patch
+  '@react-native-harness/cli@1.7.0': patches/@react-native-harness__cli@1.7.0.patch
+  '@react-native-harness/runtime@1.7.0': patches/@react-native-harness__runtime@1.7.0.patch
+
+minimumReleaseAgeExclude:
+  - '@expo/cli@58.1.26'
+  - '@expo/metro-config@58.0.28'
+  - '@expo/router-server@58.0.28'
+  - babel-preset-expo@58.0.31
+  - expo-modules-core@58.2.3
+  - expo-server@58.1.2
+  - expo@58.1.4
