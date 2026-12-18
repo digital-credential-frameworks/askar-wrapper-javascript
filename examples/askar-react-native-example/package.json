@@ -18,19 +18,19 @@
     "@expo/dom-webview": "~58.0.2",
     "@askar-ts/react-native": "workspace:*",
     "@askar-ts/core": "workspace:*",
-    "expo": "~58.0.19",
-    "expo-asset": "~58.0.18",
-    "expo-file-system": "~58.0.11",
+    "expo": "~58.1.4",
+    "expo-asset": "~58.0.21",
+    "expo-file-system": "~58.0.18",
     "react": "catalog:",
     "react-native": "catalog:"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7",
-    "@babel/runtime": "^7.29.10",
-    "@react-native-harness/platform-android": "1.6.0",
-    "@react-native-harness/platform-apple": "1.6.0",
-    "@types/react": "~19.3.0",
-    "react-native-harness": "1.6.0",
+    "@babel/core": "^7.29.20",
+    "@babel/runtime": "^7.29.20",
+    "@react-native-harness/platform-android": "1.7.0",
+    "@react-native-harness/platform-apple": "1.7.0",
+    "@types/react": "~19.3.4",
+    "react-native-harness": "1.7.0",
     "typescript": "~6.0.3"
   }
 }
