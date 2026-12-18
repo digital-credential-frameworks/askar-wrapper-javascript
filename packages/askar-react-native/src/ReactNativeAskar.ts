@@ -77,6 +77,7 @@ import type {
   StoreRemoveOptions,
   StoreRemoveProfileOptions,
   StoreRenameProfileOptions,
+  StoreSetDatabaseCredentialsOptions,
   StoreSetDatabasePasswordOptions,
   StoreSetDefaultProfileOptions,
 } from '@askar-ts/core'
@@ -789,6 +790,13 @@ export class ReactNativeAskar implements Askar {
   public async storeCopyProfile(options: StoreCopyProfileOptions): Promise<void> {
     const serializedOptions = serializeArguments(options)
     return this.promisify((cb) => this.handleError(this.askar.storeCopyProfile({ cb, ...serializedOptions })))
+  }
+
+  public async storeSetDatabaseCredentials(options: StoreSetDatabaseCredentialsOptions): Promise<void> {
+    const serializedOptions = serializeArguments(options)
+    return this.promisify((cb) =>
+      this.handleError(this.askar.storeSetDatabaseCredentials({ cb, ...serializedOptions }))
+    )
   }
 
   public async storeSetDatabasePassword(options: StoreSetDatabasePasswordOptions): Promise<void> {

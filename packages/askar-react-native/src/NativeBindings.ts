@@ -191,6 +191,8 @@ export interface NativeBindings {
 
   storeCopyProfile(options: unknown): ReturnObject<never>
 
+  storeSetDatabaseCredentials(options: unknown): ReturnObject<never>
+
   storeSetDatabasePassword(options: unknown): ReturnObject<never>
 
   storeSetDefaultProfile(options: unknown): ReturnObject<never>

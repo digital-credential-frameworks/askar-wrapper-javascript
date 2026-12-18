@@ -1,3 +1,23 @@
+/**
+ * The error codes of Askar
+ */
+export enum AskarErrorCode {
+  Success = 0,
+  Backend = 1,
+  Busy = 2,
+  Duplicate = 3,
+  Encryption = 4,
+  Input = 5,
+  NotFound = 6,
+  Unexpected = 7,
+  Unsupported = 8,
+  /**
+   * The store backend rejected the credentials, e.g. an expired or rotated database password
+   */
+  Unauthorized = 9,
+  Custom = 100,
+}
+
 export type AskarErrorObject = {
   code: number
   message: string | null

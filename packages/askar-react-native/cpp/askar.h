@@ -107,6 +107,7 @@ jsi::Value storeRekey(jsi::Runtime &rt, jsi::Object options);
 jsi::Value storeRemove(jsi::Runtime &rt, jsi::Object options);
 jsi::Value storeRemoveProfile(jsi::Runtime &rt, jsi::Object options);
 jsi::Value storeRenameProfile(jsi::Runtime &rt, jsi::Object options);
+jsi::Value storeSetDatabaseCredentials(jsi::Runtime &rt, jsi::Object options);
 jsi::Value storeSetDatabasePassword(jsi::Runtime &rt, jsi::Object options);
 jsi::Value storeSetDefaultProfile(jsi::Runtime &rt, jsi::Object options);
 

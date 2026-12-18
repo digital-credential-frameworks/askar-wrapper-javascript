@@ -358,6 +358,11 @@ export type StoreRemoveProfileOptions = {
   storeHandle: StoreHandle
   profile: string
 }
+export type StoreSetDatabaseCredentialsOptions = {
+  storeHandle: StoreHandle
+  username: string
+  password: string
+}
 export type StoreSetDatabasePasswordOptions = {
   storeHandle: StoreHandle
   password: string
@@ -476,6 +481,7 @@ export type Askar = {
   storeRenameProfile(options: StoreRenameProfileOptions): Promise<number>
   storeCopyProfile(options: StoreCopyProfileOptions): Promise<void>
   storeRemoveProfile(options: StoreRemoveProfileOptions): Promise<number>
+  storeSetDatabaseCredentials(options: StoreSetDatabaseCredentialsOptions): Promise<void>
   storeSetDatabasePassword(options: StoreSetDatabasePasswordOptions): Promise<void>
   storeSetDefaultProfile(options: StoreSetDefaultProfileOptions): Promise<void>
 
