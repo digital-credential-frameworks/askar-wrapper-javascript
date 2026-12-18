@@ -4,8 +4,9 @@
 '@askar-ts/core': patch
 ---
 
-feat: add `Store.setDatabaseCredentials` to change the username and password Askar uses for new database connections, e.g. after a rotation that alternates between two users. Only PostgreSQL stores support it.
+feat: add `Store.setDatabaseCredentials` and `Store.setDatabasePassword` to change the credentials Askar uses for new database connections. Use `setDatabaseCredentials` after a rotation that alternates between two users, and `setDatabasePassword` to refresh an expiring IAM token. Only PostgreSQL stores support them. Connections that are already open keep working.
 
 ```ts
 await store.setDatabaseCredentials({ username, password })
+await store.setDatabasePassword(newToken)
 ```

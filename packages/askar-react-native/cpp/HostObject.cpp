@@ -49,6 +49,9 @@ FunctionMap AskarTurboModuleHostObject::functionMapping(jsi::Runtime &rt) {
       std::make_tuple("storeSetDatabaseCredentials",
                       &askar::storeSetDatabaseCredentials));
   fMap.insert(
+      std::make_tuple("storeSetDatabasePassword",
+                      &askar::storeSetDatabasePassword));
+  fMap.insert(
       std::make_tuple("storeSetDefaultProfile",
                       &askar::storeSetDefaultProfile));
 

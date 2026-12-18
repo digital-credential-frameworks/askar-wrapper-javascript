@@ -90,6 +90,15 @@ export class Store {
     return await NativeAskar.instance.storeSetDatabaseCredentials({ username, password, storeHandle: this.handle })
   }
 
+  /**
+   * Sets the password for new database connections, e.g. a refreshed IAM token. Only PostgreSQL stores support this.
+   *
+   * Like `setDatabaseCredentials`, this doesn't change `uri`.
+   */
+  public async setDatabasePassword(password: string) {
+    return await NativeAskar.instance.storeSetDatabasePassword({ password, storeHandle: this.handle })
+  }
+
   public static async provision({
     uri,
     recreate,
