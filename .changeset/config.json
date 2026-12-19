@@ -6,6 +6,7 @@
   "fixed": [["@askar-ts/*"]],
   "access": "public",
   "baseBranch": "main",
+  "format": false,
   "updateInternalDependencies": "patch",
   "snapshot": {
     "useCalculatedVersion": true
