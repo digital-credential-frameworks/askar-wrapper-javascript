@@ -2,11 +2,11 @@
 
 Wrapper for React Native around Askar.
 
-See the [project README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript) for version compatability between Askar and this JavaScript Wrapper.
+See the [project README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript) for version compatibility between Askar and this JavaScript Wrapper.
 
 ## Requirements
 
-This library requires and has been tested with React Native version `0.75.x` and `0.76.x`. Newer versions might also work, but they have not been tested.
+This library requires and has been tested with React Native version `0.79.x` to `0.89.x`. Newer versions might also work, but they have not been tested.
 
 ## Installation
 
