@@ -27,4 +27,4 @@ The JavaScript wrapper is versioned independently from the native bindings. The 
 | v0.5.0             | v0.5.0 | 0.75 - 0.81  | 18, 20, 22 |
 | v0.6.0             | v0.5.0 | 0.75 - 0.81  | 20, 22, 24 |
 | v0.7.0 - v0.7.1    | v0.5.0 | 0.79 - 0.88  | 22, 24, 26 |
-| v0.8.0             | v0.6.1 | 0.79 - 0.88  | 22, 24, 26 |
+| v0.8.0             | v0.6.1 | 0.79 - 0.89  | 22, 24, 26 |
