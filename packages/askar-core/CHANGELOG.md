@@ -1,5 +1,25 @@
 # @askar-ts/core
 
+## 0.8.0
+
+### Minor Changes
+
+- 75516f1: chore: the packages are now published under the `@askar-ts` scope. Replace `@openwallet-foundation/askar-shared` with `@askar-ts/core`, `@openwallet-foundation/askar-nodejs` with `@askar-ts/nodejs` and `@openwallet-foundation/askar-react-native` with `@askar-ts/react-native`.
+- 67bea3a: feat: update to Askar 0.6.1. This adds ML-DSA support, updates sqlx to 0.9, rejects small-order public keys in crypto box, supports cancelling pending store requests, and creates missing PostgreSQL databases behind AWS RDS Proxy.
+
+### Patch Changes
+
+- 67bea3a: feat: support ML-DSA-44, ML-DSA-65, and ML-DSA-87 keys and signatures. `Jwk.crv` and `Jwk.x` are now optional.
+- fb9791a: chore: move to the digital-credential-frameworks GitHub organization. The Askar binaries are now downloaded from github.com/digital-credential-frameworks/askar.
+- bf2ad08: feat: add `Store.setDatabaseCredentials` and `Store.setDatabasePassword` to change the credentials Askar uses for new database connections. Use `setDatabaseCredentials` after a rotation that alternates between two users, and `setDatabasePassword` to refresh an expiring IAM token. Only PostgreSQL stores support them. Connections that are already open keep working.
+  
+  ```ts
+  await store.setDatabaseCredentials({ username, password })
+  await store.setDatabasePassword(newToken)
+  ```
+- aa5f226: fix: update tar to 8 for its security fixes. It extracts the Askar binary when the packages are installed.
+- bf2ad08: feat: add `AskarErrorCode`, with `Unauthorized` (9) for when the database rejects the credentials, e.g. an expired or rotated password.
+
 ## 0.7.1
 
 ### Patch Changes
