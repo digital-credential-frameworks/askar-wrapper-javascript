@@ -2,11 +2,11 @@
 
 Wrapper for Node.Js around Askar
 
-See the [project README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript) for version compatability between Askar and this JavaScript Wrapper.
+See the [project README](https://github.com/digital-credential-frameworks/askar-wrapper-javascript) for version compatibility between Askar and this JavaScript Wrapper.
 
 ## Requirements
 
-This library requires and has been tested with Node.js version `18.x`, `20.x` and `22.x`. Newer versions might also work, but they have not been tested.
+This library requires Node.js 22.12 or newer and has been tested with Node.js `22.x`, `24.x` and `26.x`. Newer versions might also work, but they have not been tested.
 
 ## Installation
 
